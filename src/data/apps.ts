@@ -16,22 +16,6 @@ export type App = {
 };
 
 export const apps: App[] = [
-  {
-    // TODO: 実際のアプリ情報に置き換えてください（これはサンプルです）
-    slug: 'sample-app',
-    name: 'サンプルアプリ',
-    tagline: 'ここにアプリの一行紹介が入ります。',
-    description:
-      'ここにアプリの説明文が入ります。どんな課題を解決するアプリなのか、誰のためのアプリなのかを書きましょう。\n\n段落を分けたいときは空行を入れてください。',
-    color: '#6366f1',
-    platforms: ['iOS', 'Android'],
-    status: 'coming-soon',
-    links: [
-      // { label: 'App Store', url: 'https://apps.apple.com/app/idXXXXXXXXX' },
-      // { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.example.app' },
-    ],
-    features: ['特徴その1', '特徴その2', '特徴その3'],
-  },
   // ↑ 新しいアプリはこの上に追加（npm run new-app がここに挿入します）
 ];
 

@@ -17,6 +17,9 @@ import { apps, statusLabel } from '../data/apps';
 
   <section id="apps">
     <h2>アプリ</h2>
+    {apps.length === 0 && (
+      <p class="empty">現在、最初のアプリを準備中です。公開したらここに並びます。</p>
+    )}
     <ul class="apps">
       {apps.map((app) => (
         <li>
@@ -40,6 +43,7 @@ import { apps, statusLabel } from '../data/apps';
   .hero p { margin: 0 0 4px; font-size: 1.05rem; }
   .links { display: flex; gap: 16px; margin-top: 16px !important; }
   h2 { font-size: 1.2rem; margin: 0 0 16px; }
+  .empty { padding: 28px; border-radius: var(--radius); background: var(--card); color: var(--muted); margin: 0; }
   .apps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .app { display: flex; gap: 18px; align-items: center; padding: 18px; border-radius: var(--radius);
     background: var(--card); color: var(--fg); transition: transform .15s ease; }

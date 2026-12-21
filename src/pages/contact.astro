@@ -15,11 +15,13 @@ const options = apps.map((a) => ({
   <p>アプリの不具合報告・ご要望・データ削除のご依頼・その他のお問い合わせは、こちらからご連絡ください。</p>
 
   <form class="box" id="contact-form" onsubmit="return false">
-    <label for="app">対象のアプリ</label>
-    <select id="app" name="app">
-      <option value="">アプリ以外・その他</option>
-      {options.map((o) => <option value={o.slug}>{o.name}</option>)}
-    </select>
+    <div hidden={options.length === 0} class="field">
+      <label for="app">対象のアプリ</label>
+      <select id="app" name="app">
+        <option value="">アプリ以外・その他</option>
+        {options.map((o) => <option value={o.slug}>{o.name}</option>)}
+      </select>
+    </div>
 
     <label for="kind">お問い合わせの種類</label>
     <select id="kind" name="kind">
@@ -40,7 +42,7 @@ const options = apps.map((a) => ({
 
   <p class="muted">個人で運営しているため、返信までにお時間をいただく場合があります。</p>
 
-  <h2>各アプリの規約・ポリシー</h2>
+  {apps.length > 0 && <h2>各アプリの規約・ポリシー</h2>}
   <dl class="docs">
     {apps.map((app) => (
       <div>
@@ -88,6 +90,8 @@ const options = apps.map((a) => ({
   h1 { font-size: 1.6rem; margin-top: 0; }
   h2 { font-size: 1.1rem; margin-top: 2.4em; }
   .box { background: var(--card); border-radius: var(--radius); padding: 24px; margin: 24px 0; display: grid; gap: 6px; }
+  .field { display: grid; gap: 6px; }
+  .field[hidden] { display: none; }
   label { font-weight: 600; font-size: .9rem; margin-top: 8px; }
   select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
   .mailto { margin: 16px 0 0; }
