@@ -8,8 +8,7 @@ export const site = {
     'こんにちは、Myu Hayashi です。',
     '日々の「ちょっと不便」を解決する小さなアプリやサービスを個人で作っています。',
   ],
-  // TODO: 公開してよい問い合わせ用メールアドレスに置き換えてください
-  contactEmail: 'contact@myuhayashi.com',
+  contactEmail: 'myu@myuhayashi.com',
   // 問い合わせフォーム（Googleフォームなど）を使う場合はURLを入れてください。空ならメールのみ表示
   contactFormUrl: '',
   links: [
