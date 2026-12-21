@@ -2,11 +2,13 @@
 import Base from '../../../layouts/Base.astro';
 import AppIcon from '../../../components/AppIcon.astro';
 import { apps, statusLabel, type App } from '../../../data/apps';
+import { docsFor, docUrl } from '../../../lib/docs';
 
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 const { app } = Astro.props as { app: App };
+const docs = docsFor(app.slug);
 ---
 <Base title={app.name} description={app.tagline}>
   <header class="head">
@@ -38,9 +40,8 @@ const { app } = Astro.props as { app: App };
   <section class="support">
     <h2>サポート</h2>
     <ul>
-      <li><a href="/contact/">お問い合わせ</a></li>
-      {app.hasTerms && <li><a href={`/apps/${app.slug}/terms/`}>利用規約</a></li>}
-      {app.hasPrivacy && <li><a href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</a></li>}
+      <li><a href={`/contact/?app=${app.slug}`}>お問い合わせ</a></li>
+      {docs.map((d) => <li><a href={docUrl(app.slug, d.key)}>{d.label}</a></li>)}
     </ul>
   </section>
 </Base>

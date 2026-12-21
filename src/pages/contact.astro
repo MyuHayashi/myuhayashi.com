@@ -2,36 +2,99 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { apps } from '../data/apps';
+import { docsFor, docUrl } from '../lib/docs';
+
+const options = apps.map((a) => ({
+  slug: a.slug,
+  name: a.name,
+  email: a.supportEmail ?? site.contactEmail,
+}));
 ---
-<Base title="お問い合わせ" description="アプリに関するお問い合わせ・サポート窓口です。">
-  <h1>お問い合わせ</h1>
-  <p>アプリの不具合報告・ご要望・その他のお問い合わせは、以下までご連絡ください。</p>
-  <p class="mail"><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
-  {site.contactFormUrl && (
-    <p><a href={site.contactFormUrl} target="_blank" rel="noopener">お問い合わせフォームはこちら</a></p>
-  )}
-  <h2>お問い合わせの際のお願い</h2>
-  <ul>
-    <li>アプリ名</li>
-    <li>お使いの端末・OSのバージョン</li>
-    <li>発生している症状や操作の手順</li>
-  </ul>
-  <p class="muted">をお書き添えいただけると、スムーズに対応できます。個人で運営しているため、返信までにお時間をいただく場合があります。</p>
+<Base title="お問い合わせ・サポート" description="各アプリのお問い合わせ・サポート窓口です。">
+  <h1>お問い合わせ・サポート</h1>
+  <p>アプリの不具合報告・ご要望・データ削除のご依頼・その他のお問い合わせは、こちらからご連絡ください。</p>
+
+  <form class="box" id="contact-form" onsubmit="return false">
+    <label for="app">対象のアプリ</label>
+    <select id="app" name="app">
+      <option value="">アプリ以外・その他</option>
+      {options.map((o) => <option value={o.slug}>{o.name}</option>)}
+    </select>
+
+    <label for="kind">お問い合わせの種類</label>
+    <select id="kind" name="kind">
+      <option>不具合の報告</option>
+      <option>ご要望・ご意見</option>
+      <option>データ削除のご依頼</option>
+      <option>その他</option>
+    </select>
+
+    <p class="mailto">
+      <a id="mail-btn" class="btn" href={`mailto:${site.contactEmail}`}>メールで問い合わせる</a>
+    </p>
+    <p class="muted small">送信先: <span id="mail-to">{site.contactEmail}</span></p>
+    {site.contactFormUrl && (
+      <p><a href={site.contactFormUrl} target="_blank" rel="noopener">お問い合わせフォームはこちら</a></p>
+    )}
+  </form>
+
+  <p class="muted">個人で運営しているため、返信までにお時間をいただく場合があります。</p>
 
   <h2>各アプリの規約・ポリシー</h2>
-  <ul>
+  <dl class="docs">
     {apps.map((app) => (
-      <li>
-        {app.name}：
-        {app.hasTerms && <a href={`/apps/${app.slug}/terms/`}>利用規約</a>}
-        {app.hasTerms && app.hasPrivacy && ' / '}
-        {app.hasPrivacy && <a href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</a>}
-      </li>
+      <div>
+        <dt><a href={`/apps/${app.slug}/`}>{app.name}</a></dt>
+        <dd>
+          {docsFor(app.slug).map((d, i) => (
+            <>{i > 0 && ' / '}<a href={docUrl(app.slug, d.key)}>{d.label}</a></>
+          ))}
+        </dd>
+      </div>
     ))}
-  </ul>
+  </dl>
 </Base>
+
+<script is:inline define:vars={{ options, defaultEmail: site.contactEmail }}>
+  const appSel = document.getElementById('app');
+  const kindSel = document.getElementById('kind');
+  const btn = document.getElementById('mail-btn');
+  const toEl = document.getElementById('mail-to');
+  const preset = new URLSearchParams(location.search).get('app');
+  if (preset && options.some((o) => o.slug === preset)) appSel.value = preset;
+
+  function update() {
+    const app = options.find((o) => o.slug === appSel.value);
+    const to = app ? app.email : defaultEmail;
+    const name = app ? app.name : 'その他';
+    const subject = `[${name}] ${kindSel.value}`;
+    const body = [
+      `アプリ: ${name}`,
+      `種類: ${kindSel.value}`,
+      '端末・OSのバージョン: ',
+      '',
+      '内容:',
+      '',
+    ].join('\n');
+    btn.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    toEl.textContent = to;
+  }
+  appSel.addEventListener('change', update);
+  kindSel.addEventListener('change', update);
+  update();
+</script>
+
 <style>
   h1 { font-size: 1.6rem; margin-top: 0; }
-  h2 { font-size: 1.1rem; margin-top: 2em; }
-  .mail { font-size: 1.2rem; font-weight: 600; }
+  h2 { font-size: 1.1rem; margin-top: 2.4em; }
+  .box { background: var(--card); border-radius: var(--radius); padding: 24px; margin: 24px 0; display: grid; gap: 6px; }
+  label { font-weight: 600; font-size: .9rem; margin-top: 8px; }
+  select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  .mailto { margin: 16px 0 0; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 99px; background: var(--fg); color: var(--bg); font-weight: 600; }
+  .btn:hover { text-decoration: none; opacity: .85; }
+  .small { font-size: .85rem; margin: 0; }
+  .docs div { margin-bottom: 12px; }
+  .docs dt { font-weight: 600; }
+  .docs dd { margin: 0; font-size: .95rem; }
 </style>

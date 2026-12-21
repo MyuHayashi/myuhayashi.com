@@ -1,5 +1,6 @@
 // アプリ一覧。1アプリ = 1オブジェクト。
-// 規約・プライバシーポリシーの本文は src/legal/<slug>/terms.md, privacy.md に置きます。
+// 規約・ポリシーなどの文書は src/legal/<slug>/*.md に置くだけで自動でページ化されます。
+// 新しいアプリは `npm run new-app -- <slug> "アプリ名"` で雛形を作れます。
 export type App = {
   slug: string; // URL に使う名前（/apps/<slug>/）
   name: string;
@@ -11,8 +12,7 @@ export type App = {
   status: 'released' | 'beta' | 'coming-soon';
   links: { label: string; url: string }[]; // App Store / Google Play など
   features?: string[];
-  hasTerms?: boolean; // 利用規約ページを出すか
-  hasPrivacy?: boolean; // プライバシーポリシーページを出すか
+  supportEmail?: string; // アプリ専用の問い合わせ先（省略時はサイト共通のアドレス）
 };
 
 export const apps: App[] = [
@@ -31,9 +31,8 @@ export const apps: App[] = [
       // { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.example.app' },
     ],
     features: ['特徴その1', '特徴その2', '特徴その3'],
-    hasTerms: true,
-    hasPrivacy: true,
   },
+  // ↑ 新しいアプリはこの上に追加（npm run new-app がここに挿入します）
 ];
 
 export const statusLabel: Record<App['status'], string> = {
