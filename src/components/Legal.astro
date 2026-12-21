@@ -1,0 +1,28 @@
+---
+// 規約・ポリシーなど文書ページ共通レイアウト
+import Base from '../layouts/Base.astro';
+import type { App } from '../data/apps';
+import { docsFor, docUrl } from '../lib/docs';
+interface Props { app: App; label: string; updated?: string }
+const { app, label, updated } = Astro.props;
+const siblings = docsFor(app.slug);
+---
+<Base title={`${label} - ${app.name}`} description={`${app.name}の${label}です。`}>
+  <p class="crumb"><a href={`/apps/${app.slug}/`}>← {app.name}</a></p>
+  <h1>{app.name} {label}</h1>
+  {updated && <p class="muted">最終更新日: {updated}</p>}
+  <article class="prose"><slot /></article>
+  <nav class="others">
+    <h2>{app.name} の関連ページ</h2>
+    <ul>
+      {siblings.filter((d) => d.label !== label).map((d) => <li><a href={docUrl(app.slug, d.key)}>{d.label}</a></li>)}
+      <li><a href={`/contact/?app=${app.slug}`}>お問い合わせ</a></li>
+    </ul>
+  </nav>
+</Base>
+<style>
+  .crumb { margin: 0 0 8px; font-size: .9rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .others { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .95rem; }
+  .others h2 { font-size: 1rem; }
+</style>

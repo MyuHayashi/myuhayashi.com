@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import AppIcon from '../components/AppIcon.astro';
+import { site } from '../data/site';
+import { apps, statusLabel } from '../data/apps';
+---
+<Base>
+  <section class="hero">
+    <h1>{site.name}</h1>
+    {site.intro.map((line) => <p>{line}</p>)}
+    {site.links.length > 0 && (
+      <p class="links">
+        {site.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+      </p>
+    )}
+  </section>
+
+  <section id="apps">
+    <h2>アプリ・Webサービス</h2>
+    {apps.length === 0 && (
+      <p class="empty">現在、準備中です。公開したらここに並びます。</p>
+    )}
+    <ul class="apps">
+      {apps.map((app) => (
+        <li>
+          <a class="app" href={`/apps/${app.slug}/`}>
+            <AppIcon app={app} size={64} />
+            <div>
+              <h3>{app.name} <span class="badge">{statusLabel[app.status]}</span></h3>
+              <p class="tagline">{app.tagline}</p>
+              <p class="platforms muted">{app.platforms.join(' · ')}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero { margin-bottom: 56px; }
+  .hero h1 { font-size: 2.2rem; margin: 0 0 12px; }
+  .hero p { margin: 0 0 4px; font-size: 1.05rem; }
+  .links { display: flex; gap: 16px; margin-top: 16px !important; }
+  h2 { font-size: 1.2rem; margin: 0 0 16px; }
+  .empty { padding: 28px; border-radius: var(--radius); background: var(--card); color: var(--muted); margin: 0; }
+  .apps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .app { display: flex; gap: 18px; align-items: center; padding: 18px; border-radius: var(--radius);
+    background: var(--card); color: var(--fg); transition: transform .15s ease; }
+  .app:hover { text-decoration: none; transform: translateY(-2px); }
+  .app h3 { margin: 0; font-size: 1.05rem; }
+  .tagline { margin: 2px 0 0; }
+  .platforms { margin: 2px 0 0; font-size: .85rem; }
+  .badge { font-size: .7rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; margin-left: 6px;
+    vertical-align: middle; border: 1px solid var(--line); color: var(--muted); }
+</style>

@@ -1,0 +1,43 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --line: #e8e8e8;
+  --card: #f7f7f8;
+  --accent: #4f46e5;
+  --radius: 18px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113;
+    --fg: #ededed;
+    --muted: #9a9a9f;
+    --line: #2a2a2e;
+    --card: #1b1b1f;
+    --accent: #8b87ff;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif;
+  line-height: 1.8;
+  font-size: 16px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; display: block; }
+.container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { line-height: 1.4; }
+.muted { color: var(--muted); }
+
+/* legal pages */
+.prose h2 { font-size: 1.15rem; margin-top: 2.2em; padding-bottom: .3em; border-bottom: 1px solid var(--line); }
+.prose h3 { font-size: 1rem; margin-top: 1.6em; }
+.prose p, .prose li { color: var(--fg); }
+.prose ul, .prose ol { padding-left: 1.4em; }

@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AppIcon from '../../../components/AppIcon.astro';
+import { apps, statusLabel, type App } from '../../../data/apps';
+import { docsFor, docUrl } from '../../../lib/docs';
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+const { app } = Astro.props as { app: App };
+const docs = docsFor(app.slug);
+---
+<Base title={app.name} description={app.tagline}>
+  <header class="head">
+    <AppIcon app={app} size={96} />
+    <div>
+      <h1>{app.name}</h1>
+      <p class="tagline">{app.tagline}</p>
+      <p class="muted meta">{app.platforms.join(' · ')} ・ {statusLabel[app.status]}</p>
+    </div>
+  </header>
+
+  {app.links.length > 0 && (
+    <p class="stores">
+      {app.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+    </p>
+  )}
+
+  <section class="body">
+    {app.description.split(/\n\n+/).map((p) => <p>{p}</p>)}
+  </section>
+
+  {app.screenshots && app.screenshots.length > 0 && (
+    <section class="shots">
+      {app.screenshots.map((s) => <img src={s.src} alt={s.alt} loading="lazy" />)}
+    </section>
+  )}
+
+  {app.features && app.features.length > 0 && (
+    <section>
+      <h2>主な機能</h2>
+      <ul>{app.features.map((f) => <li>{f}</li>)}</ul>
+    </section>
+  )}
+
+  <section class="support">
+    <h2>サポート</h2>
+    <ul>
+      <li><a href={`/contact/?app=${app.slug}`}>お問い合わせ</a></li>
+      {docs.map((d) => <li><a href={docUrl(app.slug, d.key)}>{d.label}</a></li>)}
+      {app.externalDocs?.map((d) => <li><a href={d.url} target="_blank" rel="noopener">{d.label}</a> <span class="muted">↗</span></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head { display: flex; gap: 24px; align-items: center; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 1.9rem; }
+  .tagline { margin: 4px 0 0; font-size: 1.05rem; }
+  .meta { margin: 4px 0 0; font-size: .9rem; }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 8px 18px; border-radius: 99px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: .9rem; }
+  .btn:hover { text-decoration: none; opacity: .85; }
+  h2 { font-size: 1.15rem; margin-top: 2em; }
+  .shots { display: grid; gap: 16px; margin: 32px 0; }
+  .shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  @media (max-width: 520px) { .head { flex-direction: column; align-items: flex-start; } }
+</style>

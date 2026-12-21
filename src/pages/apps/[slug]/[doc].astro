@@ -1,0 +1,16 @@
+---
+import Legal from '../../../components/Legal.astro';
+import { apps, type App } from '../../../data/apps';
+import { docsFor, type Doc } from '../../../lib/docs';
+
+export function getStaticPaths() {
+  return apps.flatMap((app) =>
+    docsFor(app.slug).map((doc) => ({ params: { slug: app.slug, doc: doc.key }, props: { app, doc } })),
+  );
+}
+const { app, doc } = Astro.props as { app: App; doc: Doc };
+const { Content } = doc;
+---
+<Legal app={app} label={doc.label} updated={doc.updated}>
+  <Content />
+</Legal>

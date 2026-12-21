@@ -1,0 +1,16 @@
+---
+import type { App } from '../data/apps';
+interface Props { app: App; size?: number }
+const { app, size = 72 } = Astro.props;
+---
+{app.icon ? (
+  <img class="icon" src={app.icon} alt="" width={size} height={size} style={`--s:${size}px`} />
+) : (
+  <div class="icon fallback" style={`--s:${size}px;background:${app.color ?? '#888'}`} aria-hidden="true">
+    {app.name.slice(0, 1)}
+  </div>
+)}
+<style>
+  .icon { width: var(--s); height: var(--s); border-radius: calc(var(--s) * 0.225); flex-shrink: 0; object-fit: cover; }
+  .fallback { display: grid; place-items: center; color: #fff; font-weight: 700; font-size: calc(var(--s) * 0.42); }
+</style>
