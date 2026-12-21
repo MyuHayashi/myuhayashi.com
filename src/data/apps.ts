@@ -16,6 +16,22 @@ export type App = {
 };
 
 export const apps: App[] = [
+  {
+    slug: 'shibori',
+    name: 'Shibori',
+    tagline: '消していい写真だけ、まとめて。',
+    description:
+      'Shibori は、消していい写真を iPhone の中だけで見つける写真整理アプリです。暗い写真、ブレた写真、スクリーンショット、似た写真、大きい動画をアプリが選びます。あなたは見て、押すだけです。\n\n写真をどこにも送りません。買い切りで、サブスクも広告もありません。',
+    icon: '/icons/shibori.png',
+    platforms: ['iOS'],
+    status: 'coming-soon',
+    links: [],
+    features: [
+      'iPhone の中だけで判定します。写真をどこにも送りません',
+      '買い切りです。サブスクも広告もありません',
+      '消した写真は、写真アプリの「最近削除した項目」から30日は戻せます',
+    ],
+  },
   // ↑ 新しいアプリはこの上に追加（npm run new-app がここに挿入します）
 ];
 

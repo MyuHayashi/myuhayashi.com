@@ -41,3 +41,15 @@ h1, h2, h3 { line-height: 1.4; }
 .prose h3 { font-size: 1rem; margin-top: 1.6em; }
 .prose p, .prose li { color: var(--fg); }
 .prose ul, .prose ol { padding-left: 1.4em; }
+
+/* tables in legal pages (特定商取引法に基づく表記 など) */
+.prose table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.prose th:first-child, .prose td:first-child { width: 9em; color: var(--muted); }
+@media (max-width: 520px) {
+  /* 狭い画面では、項目名を上、内容を下に並べる */
+  .prose thead { display: none; }
+  .prose tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .prose th, .prose td { display: block; width: auto; padding: 2px 0; border-bottom: 0; }
+  .prose th:first-child, .prose td:first-child { width: auto; font-size: .85rem; }
+}
