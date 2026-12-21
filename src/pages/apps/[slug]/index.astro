@@ -30,6 +30,12 @@ const docs = docsFor(app.slug);
     {app.description.split(/\n\n+/).map((p) => <p>{p}</p>)}
   </section>
 
+  {app.screenshots && app.screenshots.length > 0 && (
+    <section class="shots">
+      {app.screenshots.map((s) => <img src={s.src} alt={s.alt} loading="lazy" />)}
+    </section>
+  )}
+
   {app.features && app.features.length > 0 && (
     <section>
       <h2>主な機能</h2>
@@ -42,6 +48,7 @@ const docs = docsFor(app.slug);
     <ul>
       <li><a href={`/contact/?app=${app.slug}`}>お問い合わせ</a></li>
       {docs.map((d) => <li><a href={docUrl(app.slug, d.key)}>{d.label}</a></li>)}
+      {app.externalDocs?.map((d) => <li><a href={d.url} target="_blank" rel="noopener">{d.label}</a> <span class="muted">↗</span></li>)}
     </ul>
   </section>
 </Base>
@@ -55,5 +62,7 @@ const docs = docsFor(app.slug);
   .btn { display: inline-block; padding: 8px 18px; border-radius: 99px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: .9rem; }
   .btn:hover { text-decoration: none; opacity: .85; }
   h2 { font-size: 1.15rem; margin-top: 2em; }
+  .shots { display: grid; gap: 16px; margin: 32px 0; }
+  .shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
   @media (max-width: 520px) { .head { flex-direction: column; align-items: flex-start; } }
 </style>
