@@ -1,0 +1,24 @@
+---
+import Legal from '../../../components/Legal.astro';
+import { apps, type App } from '../../../data/apps';
+
+// 本文は src/legal/<slug>/terms.md
+const docs = import.meta.glob<{ frontmatter: { updated?: string }; Content: any }>(
+  '../../../legal/*/terms.md',
+  { eager: true },
+);
+const docFor = (slug: string) => docs[`../../../legal/${slug}/terms.md`];
+
+export function getStaticPaths() {
+  return apps
+    .filter((app) => app.hasTerms)
+    .map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+const { app } = Astro.props as { app: App };
+const doc = docFor(app.slug);
+if (!doc) throw new Error(`src/legal/${app.slug}/terms.md が見つかりません`);
+const { Content, frontmatter } = doc;
+---
+<Legal app={app} kind="terms" updated={frontmatter.updated}>
+  <Content />
+</Legal>

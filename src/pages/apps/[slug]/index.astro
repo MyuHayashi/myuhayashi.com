@@ -1,0 +1,58 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AppIcon from '../../../components/AppIcon.astro';
+import { apps, statusLabel, type App } from '../../../data/apps';
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+const { app } = Astro.props as { app: App };
+---
+<Base title={app.name} description={app.tagline}>
+  <header class="head">
+    <AppIcon app={app} size={96} />
+    <div>
+      <h1>{app.name}</h1>
+      <p class="tagline">{app.tagline}</p>
+      <p class="muted meta">{app.platforms.join(' · ')} ・ {statusLabel[app.status]}</p>
+    </div>
+  </header>
+
+  {app.links.length > 0 && (
+    <p class="stores">
+      {app.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+    </p>
+  )}
+
+  <section class="body">
+    {app.description.split(/\n\n+/).map((p) => <p>{p}</p>)}
+  </section>
+
+  {app.features && app.features.length > 0 && (
+    <section>
+      <h2>主な機能</h2>
+      <ul>{app.features.map((f) => <li>{f}</li>)}</ul>
+    </section>
+  )}
+
+  <section class="support">
+    <h2>サポート</h2>
+    <ul>
+      <li><a href="/contact/">お問い合わせ</a></li>
+      {app.hasTerms && <li><a href={`/apps/${app.slug}/terms/`}>利用規約</a></li>}
+      {app.hasPrivacy && <li><a href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</a></li>}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .head { display: flex; gap: 24px; align-items: center; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 1.9rem; }
+  .tagline { margin: 4px 0 0; font-size: 1.05rem; }
+  .meta { margin: 4px 0 0; font-size: .9rem; }
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 8px 18px; border-radius: 99px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: .9rem; }
+  .btn:hover { text-decoration: none; opacity: .85; }
+  h2 { font-size: 1.15rem; margin-top: 2em; }
+  @media (max-width: 520px) { .head { flex-direction: column; align-items: flex-start; } }
+</style>

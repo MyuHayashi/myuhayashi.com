@@ -1,0 +1,18 @@
+---
+// 規約・プライバシーポリシー共通レイアウト
+import Base from '../layouts/Base.astro';
+import type { App } from '../data/apps';
+interface Props { app: App; kind: 'terms' | 'privacy'; updated?: string }
+const { app, kind, updated } = Astro.props;
+const label = kind === 'terms' ? '利用規約' : 'プライバシーポリシー';
+---
+<Base title={`${label} - ${app.name}`} description={`${app.name}の${label}です。`}>
+  <p class="crumb"><a href={`/apps/${app.slug}/`}>← {app.name}</a></p>
+  <h1>{app.name} {label}</h1>
+  {updated && <p class="muted">最終更新日: {updated}</p>}
+  <article class="prose"><slot /></article>
+</Base>
+<style>
+  .crumb { margin: 0 0 8px; font-size: .9rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+</style>

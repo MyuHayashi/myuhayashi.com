@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { apps } from '../data/apps';
+---
+<Base title="お問い合わせ" description="アプリに関するお問い合わせ・サポート窓口です。">
+  <h1>お問い合わせ</h1>
+  <p>アプリの不具合報告・ご要望・その他のお問い合わせは、以下までご連絡ください。</p>
+  <p class="mail"><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>
+  {site.contactFormUrl && (
+    <p><a href={site.contactFormUrl} target="_blank" rel="noopener">お問い合わせフォームはこちら</a></p>
+  )}
+  <h2>お問い合わせの際のお願い</h2>
+  <ul>
+    <li>アプリ名</li>
+    <li>お使いの端末・OSのバージョン</li>
+    <li>発生している症状や操作の手順</li>
+  </ul>
+  <p class="muted">をお書き添えいただけると、スムーズに対応できます。個人で運営しているため、返信までにお時間をいただく場合があります。</p>
+
+  <h2>各アプリの規約・ポリシー</h2>
+  <ul>
+    {apps.map((app) => (
+      <li>
+        {app.name}：
+        {app.hasTerms && <a href={`/apps/${app.slug}/terms/`}>利用規約</a>}
+        {app.hasTerms && app.hasPrivacy && ' / '}
+        {app.hasPrivacy && <a href={`/apps/${app.slug}/privacy/`}>プライバシーポリシー</a>}
+      </li>
+    ))}
+  </ul>
+</Base>
+<style>
+  h1 { font-size: 1.6rem; margin-top: 0; }
+  h2 { font-size: 1.1rem; margin-top: 2em; }
+  .mail { font-size: 1.2rem; font-weight: 600; }
+</style>
