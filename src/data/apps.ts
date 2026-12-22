@@ -1,4 +1,4 @@
-// アプリ一覧。1アプリ = 1オブジェクト。
+// アプリ・Webサービスの一覧。1作品 = 1オブジェクト。
 // 規約・ポリシーなどの文書は src/legal/<slug>/*.md に置くだけで自動でページ化されます。
 // 新しいアプリは `npm run new-app -- <slug> "アプリ名"` で雛形を作れます。
 export type App = {
@@ -8,14 +8,39 @@ export type App = {
   description: string; // アプリページ本文（段落ごとに改行2つ）
   icon?: string; // public/ 以下の画像パス。無ければ頭文字を表示
   color?: string; // アイコンが無いときの背景色
-  platforms: string[]; // 例: ['iOS', 'Android', 'Web']
+  platforms: string[]; // 例: ['iOS', 'Android'] / ['Web']
   status: 'released' | 'beta' | 'coming-soon';
-  links: { label: string; url: string }[]; // App Store / Google Play など
+  links: { label: string; url: string }[]; // App Store / Google Play / サイトのURL など
   features?: string[];
-  supportEmail?: string; // アプリ専用の問い合わせ先（省略時はサイト共通のアドレス）
+  supportEmail?: string; // 作品専用の問い合わせ先（省略時はサイト共通のアドレス）
+  screenshots?: { src: string; alt: string }[]; // public/ 以下の画像パス
+  // 規約・ポリシーが作品側のサイトにある場合のリンク（src/legal に書く代わりに使う）
+  externalDocs?: { label: string; url: string }[];
 };
 
 export const apps: App[] = [
+  {
+    slug: 'job-docs',
+    name: 'job-docs',
+    tagline: '個人情報を預けずに作れる、履歴書・職務経歴書メーカー',
+    description:
+      '厚生労働省の様式どおりの履歴書と、職務経歴書を無料で作れるWebサービスです。\n\n登録もメールアドレスも不要。入力した内容はお使いの端末の中だけで処理し、運営者にも送られません。',
+    icon: '/icons/job-docs.png',
+    platforms: ['Web'],
+    status: 'released',
+    links: [{ label: 'job-docs を開く', url: 'https://job-docs.com/' }],
+    features: [
+      '厚生労働省の様式例どおりの履歴書',
+      '職務経歴書の作成',
+      'PDFで保存・印刷',
+      '登録・メールアドレス不要',
+    ],
+    screenshots: [{ src: '/screenshots/job-docs.jpg', alt: 'job-docs のトップページ' }],
+    externalDocs: [
+      { label: 'プライバシーポリシー', url: 'https://job-docs.com/privacy' },
+      { label: '運営者情報・出典', url: 'https://job-docs.com/about' },
+    ],
+  },
   {
     slug: 'shibori',
     name: 'Shibori',

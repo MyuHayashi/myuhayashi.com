@@ -10,15 +10,15 @@ const options = apps.map((a) => ({
   email: a.supportEmail ?? site.contactEmail,
 }));
 ---
-<Base title="お問い合わせ・サポート" description="各アプリのお問い合わせ・サポート窓口です。">
+<Base title="お問い合わせ・サポート" description="各アプリ・Webサービスのお問い合わせ・サポート窓口です。">
   <h1>お問い合わせ・サポート</h1>
-  <p>アプリの不具合報告・ご要望・データ削除のご依頼・その他のお問い合わせは、こちらからご連絡ください。</p>
+  <p>アプリ・Webサービスの不具合報告・ご要望・データ削除のご依頼・その他のお問い合わせは、こちらからご連絡ください。</p>
 
   <form class="box" id="contact-form" onsubmit="return false">
     <div hidden={options.length === 0} class="field">
-      <label for="app">対象のアプリ</label>
+      <label for="app">対象のアプリ・サービス</label>
       <select id="app" name="app">
-        <option value="">アプリ以外・その他</option>
+        <option value="">その他</option>
         {options.map((o) => <option value={o.slug}>{o.name}</option>)}
       </select>
     </div>
@@ -42,14 +42,17 @@ const options = apps.map((a) => ({
 
   <p class="muted">個人で運営しているため、返信までにお時間をいただく場合があります。</p>
 
-  {apps.length > 0 && <h2>各アプリの規約・ポリシー</h2>}
+  {apps.length > 0 && <h2>規約・ポリシー</h2>}
   <dl class="docs">
     {apps.map((app) => (
       <div>
         <dt><a href={`/apps/${app.slug}/`}>{app.name}</a></dt>
         <dd>
-          {docsFor(app.slug).map((d, i) => (
-            <>{i > 0 && ' / '}<a href={docUrl(app.slug, d.key)}>{d.label}</a></>
+          {[
+            ...docsFor(app.slug).map((d) => ({ label: d.label, url: docUrl(app.slug, d.key), ext: false })),
+            ...(app.externalDocs ?? []).map((d) => ({ ...d, ext: true })),
+          ].map((d, i) => (
+            <>{i > 0 && ' / '}<a href={d.url} target={d.ext ? '_blank' : undefined} rel={d.ext ? 'noopener' : undefined}>{d.label}</a></>
           ))}
         </dd>
       </div>
