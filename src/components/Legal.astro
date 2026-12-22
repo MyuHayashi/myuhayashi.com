@@ -3,20 +3,21 @@
 import Base from '../layouts/Base.astro';
 import type { App } from '../data/apps';
 import { docsFor, docUrl } from '../lib/docs';
-interface Props { app: App; label: string; updated?: string }
-const { app, label, updated } = Astro.props;
+interface Props { app: App; label: string; updated?: string; lang?: string }
+const { app, label, updated, lang = 'ja' } = Astro.props;
+const en = lang === 'en';
 const siblings = docsFor(app.slug);
 ---
-<Base title={`${label} - ${app.name}`} description={`${app.name}の${label}です。`}>
+<Base title={`${label} - ${app.name}`} description={en ? `${label} for ${app.name}.` : `${app.name}の${label}です。`} lang={lang}>
   <p class="crumb"><a href={`/apps/${app.slug}/`}>← {app.name}</a></p>
   <h1>{app.name} {label}</h1>
-  {updated && <p class="muted">最終更新日: {updated}</p>}
+  {updated && <p class="muted">{en ? 'Last updated' : '最終更新日'}: {updated}</p>}
   <article class="prose"><slot /></article>
   <nav class="others">
-    <h2>{app.name} の関連ページ</h2>
+    <h2>{en ? `More about ${app.name}` : `${app.name} の関連ページ`}</h2>
     <ul>
-      {siblings.filter((d) => d.label !== label).map((d) => <li><a href={docUrl(app.slug, d.key)}>{d.label}</a></li>)}
-      <li><a href={`/contact/?app=${app.slug}`}>お問い合わせ</a></li>
+      {siblings.filter((d) => d.label !== label).map((d) => <li><a href={docUrl(app.slug, d.key)} lang={d.lang}>{d.label}</a></li>)}
+      <li><a href={`/contact/?app=${app.slug}${en ? '#english' : ''}`}>{en ? 'Contact and support' : 'お問い合わせ'}</a></li>
     </ul>
   </nav>
 </Base>
