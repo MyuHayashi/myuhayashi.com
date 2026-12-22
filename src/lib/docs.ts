@@ -2,7 +2,7 @@
 // md ファイルを置くだけで /apps/<slug>/<doc>/ のページが生成され、アプリページ等にリンクが出ます。
 
 type DocModule = {
-  frontmatter: { title?: string; updated?: string; order?: number };
+  frontmatter: { title?: string; updated?: string; order?: number; lang?: string };
   Content: any;
 };
 
@@ -23,6 +23,8 @@ export type Doc = {
   label: string;
   order: number;
   updated?: string;
+  // 文書の言語。frontmatter に lang: en と書くと、そのページの枠も英語になります（省略時は日本語）
+  lang: string;
   Content: any;
 };
 
@@ -37,6 +39,7 @@ const allDocs: Doc[] = Object.entries(modules)
       label: mod.frontmatter.title ?? type?.label ?? key,
       order: mod.frontmatter.order ?? type?.order ?? 100,
       updated: mod.frontmatter.updated,
+      lang: mod.frontmatter.lang ?? 'ja',
       Content: mod.Content,
     };
   })

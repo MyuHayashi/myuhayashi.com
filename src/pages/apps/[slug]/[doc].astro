@@ -11,6 +11,6 @@ export function getStaticPaths() {
 const { app, doc } = Astro.props as { app: App; doc: Doc };
 const { Content } = doc;
 ---
-<Legal app={app} label={doc.label} updated={doc.updated}>
+<Legal app={app} label={doc.label} updated={doc.updated} lang={doc.lang}>
   <Content />
 </Legal>

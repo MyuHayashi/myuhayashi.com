@@ -12,6 +12,7 @@ const options = apps.map((a) => ({
 ---
 <Base title="お問い合わせ・サポート" description="各アプリ・Webサービスのお問い合わせ・サポート窓口です。">
   <h1>お問い合わせ・サポート</h1>
+  <p class="en-link" lang="en"><a href="#english">English</a></p>
   <p>アプリ・Webサービスの不具合報告・ご要望・データ削除のご依頼・その他のお問い合わせは、こちらからご連絡ください。</p>
 
   <form class="box" id="contact-form" onsubmit="return false">
@@ -42,6 +43,16 @@ const options = apps.map((a) => ({
 
   <p class="muted">個人で運営しているため、返信までにお時間をいただく場合があります。</p>
 
+  <section id="english" lang="en">
+    <h2>Support in English</h2>
+    <p>For bug reports, requests, or any other questions about the apps and services on this site, please contact me by email. It helps if you include the app name and your device and OS version.</p>
+    <p class="mailto">
+      <a id="mail-btn-en" class="btn" href={`mailto:${site.contactEmail}`}>Email support</a>
+    </p>
+    <p class="muted small">To: <span id="mail-to-en">{site.contactEmail}</span></p>
+    <p class="muted">This site is run by an individual developer, so a reply may take some time.</p>
+  </section>
+
   {apps.length > 0 && <h2>規約・ポリシー</h2>}
   <dl class="docs">
     {apps.map((app) => (
@@ -65,6 +76,8 @@ const options = apps.map((a) => ({
   const kindSel = document.getElementById('kind');
   const btn = document.getElementById('mail-btn');
   const toEl = document.getElementById('mail-to');
+  const btnEn = document.getElementById('mail-btn-en');
+  const toElEn = document.getElementById('mail-to-en');
   const preset = new URLSearchParams(location.search).get('app');
   if (preset && options.some((o) => o.slug === preset)) appSel.value = preset;
 
@@ -83,6 +96,13 @@ const options = apps.map((a) => ({
     ].join('\n');
     btn.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     toEl.textContent = to;
+
+    // English section: same address, English subject and body
+    const nameEn = app ? app.name : 'Other';
+    const subjectEn = `[${nameEn}] Support`;
+    const bodyEn = [`App: ${nameEn}`, 'Device and OS version: ', '', 'Details:', ''].join('\n');
+    btnEn.href = `mailto:${to}?subject=${encodeURIComponent(subjectEn)}&body=${encodeURIComponent(bodyEn)}`;
+    toElEn.textContent = to;
   }
   appSel.addEventListener('change', update);
   kindSel.addEventListener('change', update);
@@ -92,6 +112,8 @@ const options = apps.map((a) => ({
 <style>
   h1 { font-size: 1.6rem; margin-top: 0; }
   h2 { font-size: 1.1rem; margin-top: 2.4em; }
+  .en-link { margin: -8px 0 12px; font-size: .9rem; }
+  #english { scroll-margin-top: 16px; }
   .box { background: var(--card); border-radius: var(--radius); padding: 24px; margin: 24px 0; display: grid; gap: 6px; }
   .field { display: grid; gap: 6px; }
   .field[hidden] { display: none; }

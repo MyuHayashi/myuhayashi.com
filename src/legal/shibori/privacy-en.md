@@ -2,6 +2,7 @@
 title: Privacy Policy (English)
 updated: December 21, 2026
 order: 21
+lang: en
 ---
 
 This is the privacy policy for Shibori, an iPhone app by Myu Hayashi ("the developer").
