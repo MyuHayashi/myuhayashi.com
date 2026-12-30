@@ -57,6 +57,22 @@ export const apps: App[] = [
       '消した写真は、写真アプリの「最近削除した項目」から30日は戻せます',
     ],
   },
+  {
+    slug: 'smokeless',
+    name: 'SmokeLess',
+    tagline: 'やめたい日から逆算して、たばこを減らす。',
+    description:
+      'SmokeLess は、たばこを少しずつ減らしてやめるための iPhone アプリです。やめたい日を決めると、その日に0本になるように、1日の本数を減らす計画を作ります。\n\n吸った記録は iPhone の中に保存します。開発者にも、広告の会社にも送りません。\n\n無料で使えます。広告が出ます。',
+    icon: '/icons/smokeless.png',
+    platforms: ['iOS'],
+    status: 'released',
+    links: [{ label: 'App Store で見る', url: 'https://apps.apple.com/jp/app/smokeless/id6743670846' }],
+    features: [
+      'やめたい日から逆算した、1日の本数の計画',
+      '吸った本数の記録',
+      '次の1本までの時間の表示',
+    ],
+  },
   // ↑ 新しいアプリはこの上に追加（npm run new-app がここに挿入します）
 ];
 
