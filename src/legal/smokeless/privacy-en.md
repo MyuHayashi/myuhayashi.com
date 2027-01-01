@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy (English)
-updated: December 31, 2026
+updated: January 1, 2027
 order: 21
 lang: en
 ---
@@ -41,6 +41,8 @@ Google handles this information under [Google’s Privacy Policy](https://polici
 - What you enter in the app, such as your smoking log, quit day, plan and pregnancy setting, is not sent.
 - Ads are not shown, and none of the information above is sent, if you’ve made the one-time purchase, if you’ve updated from version 1.0.2 or earlier, or if your iPhone’s region or time zone is in the EU, the UK or some nearby countries.
 - Google shows the developer only totals, such as the number of ads shown by country.
+
+**Age range.** In places where a law requires it (for example, California, Texas and Brazil), the app may ask your iPhone for your age range: under 13, 13–15, 16–17, or 18 or older. It doesn’t receive your birthday. The app uses the answer only on your iPhone, to decide whether to show the ad. If the answer is under 18, or if no answer comes, no ad is shown, and the app doesn’t ask Google for one. The answer isn’t saved, and it isn’t sent to the developer, to Google or to anyone else. In other places, the app doesn’t ask.
 
 ## 4. Purchases
 
